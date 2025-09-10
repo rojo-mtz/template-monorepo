@@ -1,0 +1,6 @@
+[build]
+builder = "NIXPACKS"
+
+[deploy]
+# Let Nixpacks/Caddy serve the SPA automatically, or set your own:
+# startCommand = "npx --yes serve -s dist -l ${PORT}"

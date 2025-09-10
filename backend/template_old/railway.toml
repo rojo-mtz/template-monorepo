@@ -1,0 +1,16 @@
+[build]
+# builder = "NIXPACKS"   # Railway looks for either railway.toml or railway.json and honors this.
+dockerfilePath = "Dockerfile"
+
+[deploy]
+# Run DB migrations on every deploy (before the app starts)
+preDeployCommand = "sh -lc 'cd /app && PYTHONPATH=/app uv run alembic -c /app/alembic.ini upgrade head'"
+# Start FastAPI via Uvicorn and bind to Railway's $PORT
+# startCommand = "uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+
+# (Optional) healthcheck — only add this if you expose such an endpoint
+healthcheckPath = "/healthz"
+healthcheckTimeout = 300
+
+# (Optional) restart policy
+# restartPolicyType = "ALWAYS"

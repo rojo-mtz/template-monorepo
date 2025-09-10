@@ -1,0 +1,48 @@
+services:
+  monthly-db:
+    image: postgres:17.6
+    restart: unless-stopped
+    container_name: monthly-db
+    environment:
+      PGPASSWORD: ${POSTGRES_PASSWORD:-monthly}
+      POSTGRES_DB: ${POSTGRES_DB:-monthly}
+      POSTGRES_USER: ${POSTGRES_USER:-monthly}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-monthly}
+    ports:
+      - "5432:5432"
+    volumes:
+      - monthly-pgsql:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -q -d ${POSTGRES_DB:-monthly} -U ${POSTGRES_USER:-monthly}",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  monthly-s3:
+    image: minio/minio:latest
+    restart: unless-stopped
+    container_name: monthly-s3
+    environment:
+      MINIO_ROOT_USER: ${S3_ACCESS_KEY:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${S3_SECRET_KEY:-minioadmin123}
+    command: server /data --console-address ":9001"
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - monthly-s3:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+volumes:
+  monthly-pgsql:
+  monthly-s3:

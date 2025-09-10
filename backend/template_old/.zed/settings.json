@@ -1,0 +1,49 @@
+{
+  "languages": {
+    "Python": {
+      "language_servers": [
+        "basedpyright",
+        "ruff",
+        // disable the other python language servers
+        "!pyright",
+        "!pylsp"
+      ],
+      "format_on_save": "off",
+      "formatter": [
+        {
+          "code_actions": {
+            // Fix all auto-fixable lint violations
+            "source.fixAll.ruff": true,
+            // Organize imports
+            "source.organizeImports.ruff": true
+          }
+        },
+        {
+          "language_server": {
+            "name": "ruff"
+          }
+        }
+      ]
+    }
+  },
+
+  "lsp": {
+    "basedpyright": {
+      "binary": {
+        "path": ".venv/bin/basedpyright-langserver",
+        "arguments": ["--stdio"]
+      },
+      "settings": {
+        "python": {
+          "pythonPath": ".venv/bin/python"
+        },
+        "basedpyright.analysis": {
+          "diagnosticMode": "openFilesOnly"
+        }
+      }
+    }
+  },
+  "auto_install_extensions": {
+    "basedpyright": true
+  }
+}
